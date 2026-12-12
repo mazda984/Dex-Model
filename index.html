@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="tr" w-tid="1">
+<head w-tid="3">
+  
+
+<link rel="stylesheet" href="https://api.websim.com/fonts.css?v=e4aa2cc8b528aa92ac062bd0933d45f5f26346ea">
+<style class="websim-injected websim-ios-mobile-fix">
+/* iOS zoom prevention and overscroll behavior - injected by WebSim */
+html, body {
+  touch-action: pan-x pan-y;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+  overscroll-behavior-y: none;
+}
+input, textarea, select {
+  font-size: max(1rem, 16px) !important;
+}
+</style>
+<script class="websim-injected">__WEBSIM_DATA__={"home":false,"hostOrigin":"https://websim.com","apiOrigin":"https://api.websim.com","isTopLevelFrame":false,"project_id":"dats9cq7gm7ri7kylms2","preview":true,"activityCaptureMode":"on","route":{"type":"project","id":"dats9cq7gm7ri7kylms2"},"baseUrl":"https://websim.com/p/dats9cq7gm7ri7kylms2"}</script>
+<script class="websim-injected" src="https://api.websim.com/dist/index.js?v=e4aa2cc8b528aa92ac062bd0933d45f5f26346ea"></script>
+<meta charset="UTF-8" w-tid="5"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" w-tid="7"/>
+  <title w-tid="9">Model Atölyesi</title>
+  <link rel="stylesheet" href="style.css" w-tid="11"/>
+  <link rel="stylesheet" href="features.css" w-tid="13"/>
+  <script type="importmap" w-tid="15">
+    {"imports":{"three":"https://unpkg.com/three@0.161.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.161.0/examples/jsm/"}}
+  </script>
+</head>
+<body w-tid="17">
+  <main class="app" w-tid="19">
+    <header class="topbar" w-tid="21">
+      <div class="brand" w-tid="23"><span class="brand-mark" w-tid="25">◈</span><span w-tid="27">MODEL<span class="brand-light" w-tid="29"> ATÖLYESİ</span></span></div>
+      <div class="scene-name" w-tid="31">İsimsiz sahne <span class="saved-dot" w-tid="33"></span></div>
+      <div class="top-actions" w-tid="35"><button class="export-btn" id="exportBtn" title="Modeli GLB olarak indir" w-tid="37"><svg viewbox="0 0 24 24" w-tid="39"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3" w-tid="41"/></svg><span w-tid="43">GLB indir</span></button></div>
+    </header>
+    <section class="workspace" w-tid="45">
+      <aside class="left-panel" w-tid="47">
+        <div class="panel-heading" w-tid="49">EKLE</div>
+        <button class="add-shape active" data-shape="box" title="Küp ekle" w-tid="51"><span class="shape-icon cube-icon" w-tid="53">▧</span><span w-tid="55">Küp</span><kbd w-tid="57">1</kbd></button>
+        <button class="add-shape" data-shape="sphere" title="Küre ekle" w-tid="59"><span class="shape-icon sphere-icon" w-tid="61">●</span><span w-tid="63">Küre</span><kbd w-tid="65">2</kbd></button>
+        <button class="add-shape" data-shape="cylinder" title="Silindir ekle" w-tid="67"><span class="shape-icon cylinder-icon" w-tid="69">⬭</span><span w-tid="71">Silindir</span><kbd w-tid="73">3</kbd></button>
+        <button class="add-shape" data-shape="cone" title="Koni ekle" w-tid="75"><span class="shape-icon cone-icon" w-tid="77">▲</span><span w-tid="79">Koni</span><kbd w-tid="81">4</kbd></button>
+        <div class="panel-separator" w-tid="83"></div>
+        <div class="panel-heading" w-tid="85">DÖNÜŞTÜR</div>
+        <div class="tool-group" w-tid="87">
+          <button class="tool-btn selected" data-mode="translate" title="Taşı (W)" w-tid="89"><span w-tid="91">✥</span></button>
+          <button class="tool-btn" data-mode="rotate" title="Döndür (E)" w-tid="93"><span w-tid="95">⟳</span></button>
+          <button class="tool-btn" data-mode="scale" title="Boyutlandır (R)" w-tid="97"><span w-tid="99">⤢</span></button>
+        </div>
+        <div class="panel-separator tool-separator" w-tid="101"></div>
+        <div class="panel-heading" w-tid="103">YÜZEY</div>
+        <div class="tool-group surface-tools" w-tid="105">
+          <button class="tool-btn surface-btn" data-mode="paint" title="Yüzey boya" w-tid="107"><span w-tid="109">◒</span><small w-tid="111">Boya</small></button>
+          <button class="tool-btn surface-btn" data-mode="sculpt" title="Yont" w-tid="113"><span w-tid="115">♧</span><small w-tid="117">Yont</small></button>
+        </div>
+        <div class="panel-hint" w-tid="119">Shift ile çoklu seç<br w-tid="121"/>Fırçayı sürükle</div>
+      </aside>
+      <section class="viewport" id="viewport" w-tid="123">
+        <canvas id="scene" w-tid="125"></canvas>
+        <div class="viewport-top" w-tid="127"><span class="view-pill" w-tid="129"><span class="view-dot" w-tid="131"></span> PERSPEKTİF</span><button id="frameBtn" class="view-icon" title="Seçileni kadraja al" w-tid="133">⌗</button></div>
+        <div class="brush-cursor" id="brushCursor" w-tid="135"></div>
+        <div class="viewport-bottom" w-tid="137"><span id="objectCount" w-tid="139">1 NESNE</span><span class="view-divider" w-tid="141"></span><span w-tid="143">GRID 1 m</span></div>
+        <div class="axis-widget" w-tid="145"><span class="axis-y" w-tid="147">Y</span><span class="axis-x" w-tid="149">X</span><span class="axis-z" w-tid="151">Z</span><i w-tid="153"></i></div>
+      </section>
+      <aside class="right-panel" w-tid="155">
+        <div class="right-title" w-tid="157"><span w-tid="159">SAHNE</span><button id="deleteBtn" title="Seçileni sil" w-tid="161">⌫</button></div>
+        <div id="objectList" w-tid="163"></div>
+        <button class="join-btn" id="joinBtn" disabled w-tid="165"><span w-tid="167">⊕</span> Parçaları birleştir <kbd w-tid="169">2+ seç</kbd></button>
+        <div class="inspector-head" w-tid="171"><span w-tid="173">ÖZELLİKLER</span><span id="selectedType" w-tid="175">KÜP</span></div>
+        <div class="field-block" w-tid="177">
+          <div class="field-title" w-tid="179"><span class="field-icon pos-icon" w-tid="181">↕</span>Konum</div>
+          <div class="triple-fields" w-tid="183"><label w-tid="185"><small w-tid="187">X</small><input data-vector="position" data-axis="x" type="number" step="0.1" w-tid="189"/></label><label w-tid="191"><small w-tid="193">Y</small><input data-vector="position" data-axis="y" type="number" step="0.1" w-tid="195"/></label><label w-tid="197"><small w-tid="199">Z</small><input data-vector="position" data-axis="z" type="number" step="0.1" w-tid="201"/></label></div>
+        </div>
+        <div class="field-block" w-tid="203">
+          <div class="field-title" w-tid="205"><span class="field-icon rot-icon" w-tid="207">⟳</span>Döndür</div>
+          <div class="triple-fields" w-tid="209"><label w-tid="211"><small w-tid="213">X</small><input data-vector="rotation" data-axis="x" type="number" step="5" w-tid="215"/></label><label w-tid="217"><small w-tid="219">Y</small><input data-vector="rotation" data-axis="y" type="number" step="5" w-tid="221"/></label><label w-tid="223"><small w-tid="225">Z</small><input data-vector="rotation" data-axis="z" type="number" step="5" w-tid="227"/></label></div>
+        </div>
+        <div class="field-block" w-tid="229">
+          <div class="field-title" w-tid="231"><span class="field-icon scale-icon" w-tid="233">⤢</span>Boyut</div>
+          <div class="triple-fields" w-tid="235"><label w-tid="237"><small w-tid="239">X</small><input data-vector="scale" data-axis="x" type="number" step="0.1" w-tid="241"/></label><label w-tid="243"><small w-tid="245">Y</small><input data-vector="scale" data-axis="y" type="number" step="0.1" w-tid="247"/></label><label w-tid="249"><small w-tid="251">Z</small><input data-vector="scale" data-axis="z" type="number" step="0.1" w-tid="253"/></label></div>
+        </div>
+        <div class="field-block material-block" w-tid="255">
+          <div class="field-title" w-tid="257"><span class="field-icon material-icon" w-tid="259">◉</span>Malzeme</div>
+          <label class="color-control" w-tid="261"><span w-tid="263">Fırça</span><input type="color" id="colorInput" value="#7c8cff" w-tid="265"/><span id="colorLabel" w-tid="267">#7C8CFF</span></label>
+          <label class="brush-control" w-tid="269"><span w-tid="271">Fırça boyutu</span><input id="brushSize" type="range" min="0.08" max="1.2" step="0.04" value="0.34" w-tid="273"/><output id="brushSizeValue" w-tid="275">0.34</output></label>
+          <label class="brush-control" w-tid="277"><span w-tid="279">Etki</span><input id="brushStrength" type="range" min="0.02" max="0.3" step="0.01" value="0.12" w-tid="281"/><output id="brushStrengthValue" w-tid="283">0.12</output></label>
+          <div class="sculpt-actions" w-tid="285"><button class="sculpt-btn selected" data-sculpt="raise" w-tid="287">Yükselt</button><button class="sculpt-btn" data-sculpt="carve" w-tid="289">Yont</button></div>
+        </div>
+        <div class="panel-footer" w-tid="291"><span class="footer-orb" w-tid="293"></span>Hazır</div>
+      </aside>
+    </section>
+  </main>
+  <script type="module" src="app.js" w-tid="295"></script>
+</body>
+</html>
